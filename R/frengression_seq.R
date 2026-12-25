@@ -1,8 +1,8 @@
 #' Create a FrengressionSeq Model for Longitudinal Data
 #'
-#' Constructs a frengression model for time-varying/longitudinal causal data.
-#' Maintains lists of T networks for each component, with sequential
-#' dependence across time steps.
+#' Now suppose we see the same person T times. For each component of
+#' frengression we keep a list of T networks so we can use what happened earlier
+#' in fitting the next date.
 #'
 #' @param x_dim Dimension of treatment at each time step.
 #' @param y_dim Dimension of outcome at each time step.
@@ -250,7 +250,8 @@ train_xz.frengression_seq <- function(model, s, x, z,
 
 #' Train the Confounder Model (E)
 #'
-#' Trains model_e to learn P(Z | pa(X)) for the sequential model.
+#' For the sequential model we fit model_e to get the distribution of Z given
+#' the parents of X, P(Z | pa(X)).
 #'
 #' @param model A frengression_seq or frengression_surv object.
 #' @param ... Additional arguments passed to methods.

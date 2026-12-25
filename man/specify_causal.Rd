@@ -17,9 +17,9 @@ noise input (batch x y_dim) drawn from N(0,I).}
 The model with the custom causal margin set.
 }
 \description{
-Replaces the learned causal margin P(Y|do(X)) with a user-specified
-function. This allows generating joint data with a known causal effect
-while preserving the learned marginal P(X,Z) and association structure.
+Suppose we know the effect we want in a simulation. We can supply our own
+function for P(Y|do(X)) and still use the P(X,Z) and the association
+structure we estimated.
 }
 \examples{
 \donttest{

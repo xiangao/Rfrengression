@@ -65,7 +65,7 @@ cat("Treatment rates per time step:", colMeans(x_all), "\n")
 
 ## Train FrengressionSeq
 
-Training has three stages: (1) train_xz, (2) train_e, (3) train_y.
+In what order should we fit the models? I first use train_xz for the joint distribution of X and Z. I then use train_e. Only after fitting these two do I use train_y.
 
 ```{r train, eval = torch::torch_is_installed()}
 model <- frengression_seq(

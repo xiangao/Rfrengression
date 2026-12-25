@@ -1,9 +1,8 @@
 #' Predict Causal Effects
 #'
-#' Computes predictions from the causal margin P(Y|do(X=x)), returning
-#' the mean, quantiles, or raw samples. For the learned model, this
-#' marginalizes over the noise input eta ~ N(0,I) that substitutes for
-#' the confounders.
+#' What would Y look like if we set X to x? We can draw from P(Y|do(X=x)) or ask
+#' for the mean or quantiles. With the fitted model we average over eta ~ N(0,I)
+#' in place of the confounders.
 #'
 #' @param object A frengression object.
 #' @param x Intervention values for X (matrix, vector, or data frame).

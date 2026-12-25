@@ -67,8 +67,8 @@ sample_xz.frengression <- function(model, sample_size = 100, ...) {
 
 #' Sample from the Causal Margin P(Y | do(X))
 #'
-#' Generates outcome samples under an intervention do(X = x),
-#' marginalizing over the noise distribution.
+#' We set X to x and draw Y under do(X = x). We average over the distribution of
+#' the noise in making these draws.
 #'
 #' @param model A frengression, frengression_seq, or frengression_surv object.
 #' @param ... Additional arguments passed to methods.

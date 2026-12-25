@@ -79,6 +79,7 @@ train_y(model, ...)
 The model with updated weights and training loss history.
 }
 \description{
-Jointly trains model_y (causal margin) and model_eta (association remainder).
-Uses the Z-permutation trick to ensure eta becomes marginally N(0,I).
+We fit model_y for the causal margin and model_eta for the remaining
+association at the same time. Why do we permute Z? We want eta to have a
+marginal N(0,I) distribution.
 }

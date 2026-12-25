@@ -1,9 +1,10 @@
 #' Create a Frengression Model
 #'
-#' Constructs a frengression model for cross-sectional causal data simulation.
-#' The model learns the joint distribution P(X, Y, Z) decomposed into three
-#' sub-networks: the marginal P(X,Z), the causal margin P(Y|do(X)), and the
-#' association remainder eta(X,Z).
+#' Suppose we would like to change the effect of X on Y in a simulation but keep
+#' the same association between X and Z. In a cross section we can use
+#' frengression to do this. We split P(X, Y, Z) into three parts and fit one
+#' network for each. We have P(X,Z), the causal margin P(Y|do(X)) and the
+#' remaining association eta(X,Z).
 #'
 #' @param x_dim Dimension of treatment variable X.
 #' @param y_dim Dimension of outcome variable Y.
@@ -15,8 +16,8 @@
 #' @param z_binary_dims Number of leading Z dimensions that are binary (default: 0).
 #' @param y_binary Logical; is Y binary? (default: FALSE).
 #'
-#' @return A frengression object (S3 class) containing three sub-networks
-#'   and model parameters.
+#' @return Where are the three fits? We keep the networks and the parameters
+#'   together in an S3 object of class frengression.
 #'
 #' @examples
 #' \donttest{
@@ -60,8 +61,9 @@ frengression <- function(x_dim, y_dim, z_dim,
 
 #' Train the Outcome Model (Y)
 #'
-#' Jointly trains model_y (causal margin) and model_eta (association remainder).
-#' Uses the Z-permutation trick to ensure eta becomes marginally N(0,I).
+#' We fit model_y for the causal margin and model_eta for the remaining
+#' association at the same time. Why do we permute Z? We want eta to have a
+#' marginal N(0,I) distribution.
 #'
 #' @param model A frengression, frengression_seq, or frengression_surv object.
 #' @param ... Additional arguments passed to methods.
@@ -153,8 +155,9 @@ train_y.frengression <- function(model, x, z, y,
 
 #' Train the Marginal Model (XZ)
 #'
-#' Trains model_xz to generate the joint marginal distribution of
-#' treatment X and confounders Z.
+#' If we drew the treatment X and the confounders Z separately we would lose
+#' their association. Here we fit model_xz so we can draw them together from
+#' their joint marginal distribution.
 #'
 #' @param model A frengression, frengression_seq, or frengression_surv object.
 #' @param ... Additional arguments passed to methods.

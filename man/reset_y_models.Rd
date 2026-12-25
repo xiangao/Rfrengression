@@ -18,6 +18,6 @@ reset_y_models(model, ...)
 The model with reinitialized outcome networks.
 }
 \description{
-Reinitializes model_y and model_eta with fresh random weights.
-Also clears any user-specified causal margin.
+If we want to start over we draw new weights for model_y and model_eta. We
+also clear any causal margin we supplied.
 }

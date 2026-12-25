@@ -71,6 +71,7 @@ train_xz(model, ...)
 The model with updated weights and training loss history.
 }
 \description{
-Trains model_xz to generate the joint marginal distribution of
-treatment X and confounders Z.
+If we drew the treatment X and the confounders Z separately we would lose
+their association. Here we fit model_xz so we can draw them together from
+their joint marginal distribution.
 }

@@ -51,7 +51,7 @@ frengression_seq(
 A frengression_seq object.
 }
 \description{
-Constructs a frengression model for time-varying/longitudinal causal data.
-Maintains lists of T networks for each component, with sequential
-dependence across time steps.
+Now suppose we see the same person T times. For each component of
+frengression we keep a list of T networks so we can use what happened earlier
+in fitting the next date.
 }

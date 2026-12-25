@@ -31,6 +31,6 @@ sample_causal_margin(model, ...)
 A matrix of outcome samples (sample_size x y_dim).
 }
 \description{
-Generates outcome samples under an intervention do(X = x),
-marginalizing over the noise distribution.
+We set X to x and draw Y under do(X = x). We average over the distribution of
+the noise in making these draws.
 }

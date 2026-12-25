@@ -1,8 +1,8 @@
 #' Specify a Custom Causal Margin
 #'
-#' Replaces the learned causal margin P(Y|do(X)) with a user-specified
-#' function. This allows generating joint data with a known causal effect
-#' while preserving the learned marginal P(X,Z) and association structure.
+#' Suppose we know the effect we want in a simulation. We can supply our own
+#' function for P(Y|do(X)) and still use the P(X,Z) and the association
+#' structure we estimated.
 #'
 #' @param model A frengression or frengression_seq object.
 #' @param causal_fn A function taking (x, eta) tensors and returning a
@@ -25,8 +25,8 @@ specify_causal <- function(model, causal_fn) {
 
 #' Reset Outcome Models
 #'
-#' Reinitializes model_y and model_eta with fresh random weights.
-#' Also clears any user-specified causal margin.
+#' If we want to start over we draw new weights for model_y and model_eta. We
+#' also clear any causal margin we supplied.
 #'
 #' @param model A frengression object.
 #' @param ... Additional arguments (ignored).

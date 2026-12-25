@@ -48,8 +48,8 @@ frengression_surv(
 A frengression_surv object.
 }
 \description{
-Constructs a frengression model for survival/time-to-event data.
-Similar to FrengressionSeq but with binary outcomes (events) and
-censoring handling: values after the first event are masked during
-training.
+Suppose we observe the event at the third visit. We mask the responses after
+visit three when we fit the model. As in FrengressionSeq we follow the same
+person over time. Here we have a binary event indicator and allow for
+censoring.
 }
