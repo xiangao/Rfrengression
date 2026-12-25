@@ -2,13 +2,13 @@
 
 [![pkgdown](https://img.shields.io/badge/pkgdown-site-blue.svg)](https://xiangao.github.io/Rfrengression/)
 
-`Rfrengression` is an R implementation of frengression: a way to learn a
-joint distribution for treatments, outcomes, and covariates, and then
-sample from interventions. In practice I use
+Suppose I want draws from the distribution under `do(X=x)`. In
+`Rfrengression` I first use frengression to learn the joint distribution
+of the treatment, outcome and covariates in R. I then use
 [`sample_causal_margin()`](https://xiangao.github.io/Rfrengression/reference/sample_causal_margin.md)
-for `do(X=x)` draws and
-[`specify_causal()`](https://xiangao.github.io/Rfrengression/reference/specify_causal.md)
-when I want to replace the causal margin by a known mechanism.
+to draw the observations. If I know the mechanism I want to use for the
+causal margin I can replace it with
+[`specify_causal()`](https://xiangao.github.io/Rfrengression/reference/specify_causal.md).
 
 Based on [Shen & Meinshausen (2025),
 arXiv:2508.01018](https://arxiv.org/abs/2508.01018).

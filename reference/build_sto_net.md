@@ -1,8 +1,8 @@
 # Build a Stochastic Network
 
-Creates an nn_sequential model where the first layer accepts in_dim +
-noise_dim inputs. Noise is concatenated at the input layer before each
-forward pass, following the engression architecture.
+Say x has three columns and we add two columns of noise. We need five
+inputs in the first layer of nn_sequential. In general we need in_dim +
+noise_dim. As in engression we add the noise before each forward pass.
 
 ## Usage
 

@@ -1,6 +1,7 @@
 # Train the Confounder Model (E)
 
-Trains model_e to learn P(Z \| pa(X)) for the sequential model.
+For the sequential model we fit model_e to get the distribution of Z
+given the parents of X, P(Z \| pa(X)).
 
 ## Usage
 

@@ -9,8 +9,8 @@ function. This allows generating joint data (X, Y, Z) where the causal
 mechanism Y\|do(X) is exactly what you specify, while preserving the
 learned marginal P(X, Z) and confounding structure.
 
-This is useful for benchmarking causal inference methods under
-controlled ground truth.
+Since we decide what the effect is we can check how well the different
+methods estimate it.
 
 ## Step 1: Train on Observed Data
 
@@ -106,8 +106,8 @@ par(mfrow = c(1, 1))
 
 ## Confounding is Preserved
 
-Even though the causal margin changes, the confounding structure (the
-association between X and Z) remains intact:
+We changed the causal margin. Did we change the association between X
+and Z? We can check that we kept the same confounding structure.
 
 ``` r
 

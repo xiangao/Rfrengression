@@ -1,7 +1,7 @@
 # Convert Data Frame to Numeric Matrix
 
-Converts a data frame into a numeric matrix. Factor and character
-variables are converted to numeric.
+Suppose one of the columns is a factor. We convert it to numbers. We do
+the same with character columns and return a numeric matrix.
 
 ## Usage
 

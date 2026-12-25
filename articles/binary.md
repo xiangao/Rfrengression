@@ -2,9 +2,8 @@
 
 ## Overview
 
-This vignette demonstrates frengression for binary treatment data. We
-estimate the Average Treatment Effect (ATE) and compare with a simple
-doubly-robust estimator.
+Suppose treatment takes just two values. How close is the ATE we get
+with frengression to what we get with a simple doubly robust estimator?
 
 ## Data Generating Process
 

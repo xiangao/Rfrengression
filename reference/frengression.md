@@ -1,9 +1,10 @@
 # Create a Frengression Model
 
-Constructs a frengression model for cross-sectional causal data
-simulation. The model learns the joint distribution P(X, Y, Z)
-decomposed into three sub-networks: the marginal P(X,Z), the causal
-margin P(Y\|do(X)), and the association remainder eta(X,Z).
+Suppose we would like to change the effect of X on Y in a simulation but
+keep the same association between X and Z. In a cross section we can use
+frengression to do this. We split P(X, Y, Z) into three parts and fit
+one network for each. We have P(X,Z), the causal margin P(Y\|do(X)) and
+the remaining association eta(X,Z).
 
 ## Usage
 
@@ -61,8 +62,8 @@ frengression(
 
 ## Value
 
-A frengression object (S3 class) containing three sub-networks and model
-parameters.
+Where are the three fits? We keep the networks and the parameters
+together in an S3 object of class frengression.
 
 ## Examples
 

@@ -1,7 +1,8 @@
 # Train the Marginal Model (XZ)
 
-Trains model_xz to generate the joint marginal distribution of treatment
-X and confounders Z.
+If we drew the treatment X and the confounders Z separately we would
+lose their association. Here we fit model_xz so we can draw them
+together from their joint marginal distribution.
 
 ## Usage
 
